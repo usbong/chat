@@ -2,13 +2,15 @@
 
 # Installation
 
-(We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.)
+We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.
 
 1) Download `Node.js` for your OS and machine architecture.  https://nodejs.org/en/download 
 
 2) Open Cmd Prompt Window.
 
 3) Enter the command: `npm install ws`
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/npmInstallWsV20261211.png" width="80%" height="80%">
 
 4) In your project folder, enter the command: `node server.js`
 
