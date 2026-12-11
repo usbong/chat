@@ -1,2 +1,37 @@
-# chat
-A simple chat program that uses Node.js
+# Usbong Chat (Desktop)
+
+# Installation
+
+(We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.)
+
+1) Download `Node.js` for your OS and machine architecture.  https://nodejs.org/en/download 
+
+2) Open Cmd Prompt Window.
+
+3) Enter the command: `npm install ws`
+
+4) In your project folder, enter the command: `node server.js`
+
+5) Open a new Cmd Prompt Window.
+
+6) In your project folder, enter the command: `node client.js`
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNpmWsRefGoogleAI20261211.png" width="100%" height="100%">
+
+# Get PhilNITS Certified!
+
+https://philnits.org/
+
+# Open Source Software License
+
+Copyright 2026 SYSON, MICHAEL B.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+  
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+@company: USBONG<br/>
+@author: SYSON, MICHAEL B.<br/>
+@website address: http://www.usbong.ph<br/>
