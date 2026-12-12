@@ -34,6 +34,10 @@ We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNodeJsWsNWJSRefW3SchoolsAI20261212.png" width="100%" height="100%">
 
+# Helpful Resource
+
+https://www.w3schools.com/nodejs/nodejs_websockets.asp
+
 # Get PhilNITS Certified!
 
 https://philnits.org/
