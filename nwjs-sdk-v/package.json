@@ -1,0 +1,16 @@
+{
+  "name": "usbong-chat-desktop-app",
+  "version": "1.0.0",
+  "main": "project/index.html",
+  "window": {
+    "title": "Usbong Chat - Desktop",
+    "width": 640,
+    "height": 360,
+    "min_width": 640,
+    "min_height": 360,
+    "position": "center",
+    "frame": true,
+	"fullscreen": false,
+	"resizable": false
+  }
+}
