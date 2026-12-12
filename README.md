@@ -20,6 +20,20 @@ We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNpmWsRefGoogleAI20261211.png" width="100%" height="100%">
 
+# DEV NOTES
+
+## Node.js Cmd Prompt
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNodeJsWsRefW3SchoolsAI20261212.png" width="100%" height="100%">
+
+## Node.js Firefox Browser
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNodeJsWsBrowserRefW3SchoolsAI20261212.png" width="100%" height="100%">
+
+## Node.js NW.js
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNodeJsWsNWJSRefW3SchoolsAI20261212.png" width="100%" height="100%">
+
 # Get PhilNITS Certified!
 
 https://philnits.org/
