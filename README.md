@@ -34,6 +34,15 @@ We've tested `node-v26.15.0-x64.msi` to work on Windows 11 Pro OS.
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/testSampleCodeNodeJsWsNWJSRefW3SchoolsAI20261212.png" width="100%" height="100%">
 
+## 20261219
+
+We now assign an ID to each client that connects to the server. This lets us identify which client had sent the message. At the moment, the message is sent to all connected clients. 
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShoutoutCmdPromptServerV20261219.png" width="100%" height="100%">
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShoutoutBrowserClientsV20261219.png" width="100%" height="100%">
+
+
 # Helpful Resource
 
 https://www.w3schools.com/nodejs/nodejs_websockets.asp
