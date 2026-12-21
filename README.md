@@ -42,6 +42,9 @@ We now assign an ID to each client that connects to the server. This lets us ide
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShoutoutBrowserClientsV20261219.png" width="100%" height="100%">
 
+## 20261221
+
+The user's browser page now indicates the client's username. Right now, all users send to `user0`, the first user that connects to the server. Only the user who sends the message to `user0` as well as `user0` himself can see the message. The list of connected clients isn't yet sent to each of the clients. 
 
 # Helpful Resource
 
