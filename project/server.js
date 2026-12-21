@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261211
-' @date updated: 20261219; from 20261211
+' @date updated: 20261221; from 20261219
 ' @website address: http://www.usbong.ph
 '
 '  Reference: "javascript websocket server windows"
@@ -45,7 +45,37 @@ wss.on('connection', (ws) => {
   console.log(`Client connected: ${ws.id}`); 
   
   // Send a welcome message to the connected client
-  ws.send('Welcome to the Windows WebSocket server!');
+  //ws.send('Welcome to the Windows WebSocket server!');
+  //ws.send(`You are: ${ws.id}`);
+  ws.send(`${ws.id}`);
+
+/* //TODO: -update: this
+  //added by Mike, 20261223
+  //update connected clients list;
+  // Iterate over all connected clients
+  var iCount=0;
+  var arrayConnectedClientsList=[];
+  
+  wss.clients.forEach((client) => {
+    var sCurrClient="user"+iCount;
+
+	// Always check that the connection is actually open before sending data
+	
+    console.log(`${clients.get(sCurrClient)}`);
+	
+	if (clients.get(sCurrClient) === client) {
+	  if (client.readyState === WebSocket.OPEN) {
+		  arrayConnectedClientsList[iCount]=sCurrClient;
+		  client.send(`arrayConnectedClientsListElement:${sCurrClient}`);
+	  }
+	}
+	
+	iCount++;
+  });
+
+  //client.send(`${ws.id} says to all connected clients: ${data}`);
+*/
+
 
   // Handle incoming messages from the client
   ws.on('message', (data) => {
@@ -55,8 +85,8 @@ wss.on('connection', (ws) => {
 	// Echo the message back
     //ws.send(`Server received from ${ws.id}: ${data}`);
 
-
-	  //added by Mike, 20261219
+/*	  
+	  //edited by Mike, 20261221; from 20261219
 	  //--------------------------------
 	  // Iterate over all connected clients
 	  wss.clients.forEach((client) => {
@@ -67,6 +97,35 @@ wss.on('connection', (ws) => {
 		  client.send(`${ws.id} says to all connected clients: ${data}`);
 		}
 	  });
+*/
+	  //added by Mike, 20261221
+	  iCount=0; //var
+	  wss.clients.forEach((client) => {
+		// Always check that the connection is actually open before sending data
+		if (client.readyState === WebSocket.OPEN) {
+		  //client.send(`Hello to all connected clients! ${data}`);
+			
+		  //TODO: -update: this; currently only sends to user0;
+		  sTargetClientReceiver="user0";
+		  sClientSender=ws.id;
+		  
+		  //console.log(ws.id);
+		  console.log("receiver: "+sTargetClientReceiver);
+		  console.log("sender: "+ws.id);
+			
+		  var sCurrClient="user"+iCount;
+	
+		  if ((sCurrClient === sTargetClientReceiver) ||
+		      (sCurrClient === sClientSender)) {
+			client.send(`${ws.id} says to user0: ${data}`);
+		  }
+		}
+		  
+	    iCount++;
+	  });
+
+	  //client.send(`testing: ${clients.get(0)}`);
+
 
   });
 
