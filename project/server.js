@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261211
-' @date updated: 20261221; from 20261219
+' @date updated: 20261222; from 20261221
 ' @website address: http://www.usbong.ph
 '
 '  Reference: "javascript websocket server windows"
@@ -49,6 +49,21 @@ wss.on('connection', (ws) => {
   //ws.send(`You are: ${ws.id}`);
   ws.send(`${ws.id}`);
 
+
+  //added by Mike, 20261222
+  //also put in client side instead
+
+  //shoutout the clients list to all connected clients
+  //every time a new client connects;
+  iCount=0; //var
+
+  console.log(`--`); 
+
+  wss.clients.forEach((client) => {
+	//console.log(`${client.id} is connected`); 
+	ws.send(`${client.id} is connected`);
+  });
+
 /* //TODO: -update: this
   //added by Mike, 20261223
   //update connected clients list;
@@ -85,7 +100,6 @@ wss.on('connection', (ws) => {
 	// Echo the message back
     //ws.send(`Server received from ${ws.id}: ${data}`);
 
-/*	  
 	  //edited by Mike, 20261221; from 20261219
 	  //--------------------------------
 	  // Iterate over all connected clients
@@ -97,7 +111,8 @@ wss.on('connection', (ws) => {
 		  client.send(`${ws.id} says to all connected clients: ${data}`);
 		}
 	  });
-*/
+
+/*
 	  //added by Mike, 20261221
 	  iCount=0; //var
 	  wss.clients.forEach((client) => {
@@ -123,10 +138,9 @@ wss.on('connection', (ws) => {
 		  
 	    iCount++;
 	  });
+*/
 
 	  //client.send(`testing: ${clients.get(0)}`);
-
-
   });
 
 /*
@@ -144,4 +158,6 @@ wss.on('connection', (ws) => {
   });
 });
 
-console.log('WebSocket server running on ws://localhost:8080');
+//noted by Mike, 20261222; change the server address that the client connects to in the client side; 
+//console.log('WebSocket server running on ws://localhost:8080');
+console.log('WebSocket server running on ws://192.168.1.99:8080');

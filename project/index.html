@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261212
-' @date updated: 20261221; from 20261212
+' @date updated: 20261222; from 20261221
 ' @website address: http://www.usbong.ph
 
   Reference: https://www.w3schools.com/nodejs/nodejs_websockets.asp;
@@ -69,7 +69,9 @@
 
 
     // Connect to the WebSocket server
-    const ws = new WebSocket('ws://localhost:8080');
+	//edited by Mike, 20261222
+    //const ws = new WebSocket('ws://localhost:8080');
+    const ws = new WebSocket('ws://192.168.1.99:8080');
 
     // Connection opened
     ws.onopen = () => {
@@ -85,6 +87,11 @@
 	  //if (message.textContent.length==0) {
 	  if (spanId.textContent.length==0) {
 		  spanId.textContent = ''+event.data;
+
+		  //added by Mike, 20261222
+		  //notify all clients connected to the server;
+		  ws.send("now connected: "+spanId.textContent);
+
 		  return;
 	  }
 	  
