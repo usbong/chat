@@ -46,6 +46,14 @@ We now assign an ID to each client that connects to the server. This lets us ide
 
 The user's browser page now indicates the client's username. Right now, all users send to `user0`, the first user that connects to the server. Only the user who sends the message to `user0` as well as `user0` himself can see the message. The list of connected clients isn't yet sent to each of the clients. 
 
+## 20261222
+
+I've updated both the client (html file) and the server sides. Every time a new client connects to the server, it gets a list of all the clients currently connected to the server. Meanwhile, all the clients that are already connected to the server are notified by the newly connected client that he has just connected to the server. 
+
+To implement this behavior, I've uncommented the code for the shoutout (20261219), and commented out the part where all the users sent their messages only to the first user that had connected to the server (20261221).
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatWsConnectedClients20261222.png" width="100%" height="100%">
+
 # Helpful Resource
 
 https://www.w3schools.com/nodejs/nodejs_websockets.asp
