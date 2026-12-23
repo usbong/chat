@@ -54,6 +54,16 @@ To implement this behavior, I've uncommented the code for the shoutout (20261219
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatWsConnectedClients20261222.png" width="100%" height="100%">
 
+## 20261223
+
+The server now notifies all connected clients when a client has disconnected. 
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatWsNotifyClientsUponDisconnect20261223.png" width="40%" height="40%">
+
+It is now also possible to send a message to a specific client using his username and by adding `::::` after it. For example, `user1` can send a message to `user0` via `user0::::hey`. Of course, `::::` could be changed to something else later on if necessary, but I chose to use it for now, because using only `::` might get misconstrued especially when the message uses it for some reason. `::::` seemed to me more unlikely to be used. Having said this, `::::`, along with the receiving client's username, is automatically removed in the message displayed on screen.
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatWsTargetClient20261223.png" width="100%" height="100%">
+
 # Helpful Resource
 
 https://www.w3schools.com/nodejs/nodejs_websockets.asp
