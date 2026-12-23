@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261212
-' @date updated: 20261222; from 20261221
+' @date updated: 20261223; from 20261222
 ' @website address: http://www.usbong.ph
 
   Reference: https://www.w3schools.com/nodejs/nodejs_websockets.asp;
@@ -70,8 +70,8 @@
 
     // Connect to the WebSocket server
 	//edited by Mike, 20261222
-    //const ws = new WebSocket('ws://localhost:8080');
-    const ws = new WebSocket('ws://192.168.1.99:8080');
+    const ws = new WebSocket('ws://localhost:8080');
+    //const ws = new WebSocket('ws://192.168.1.99:8080');
 
     // Connection opened
     ws.onopen = () => {
@@ -123,6 +123,10 @@
     ws.onclose = () => {
       status.textContent = 'Disconnected from server';
       status.style.color = 'red';
+	  
+	  //added by Mike, 20261223
+	  //not sent upon closing the browser tab
+	  //ws.send(`${ws.id} is disconnected`);
     };
 
     // Function to send a message

@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261211
-' @date updated: 20261222; from 20261221
+' @date updated: 20261223; from 20261222
 ' @website address: http://www.usbong.ph
 '
 '  Reference: "javascript websocket server windows"
@@ -57,7 +57,7 @@ wss.on('connection', (ws) => {
   //every time a new client connects;
   iCount=0; //var
 
-  console.log(`--`); 
+  //console.log(`--`); 
 
   wss.clients.forEach((client) => {
 	//console.log(`${client.id} is connected`); 
@@ -100,15 +100,42 @@ wss.on('connection', (ws) => {
 	// Echo the message back
     //ws.send(`Server received from ${ws.id}: ${data}`);
 
+	  //added by Mike, 20261223
+	  //Google AI;
+	  const rawData = typeof data === 'string' ? data : new TextDecoder().decode(data);
+	  
+	  var updatedData="";
+	
+	  sTargetClientReceiver="";
+	  if (rawData.indexOf("::::")!==-1) {
+	    //console.log("::::");
+		sTargetClientReceiver=rawData.substring(0,rawData.indexOf("::::"));//"user0";
+		sClientSender=ws.id;
+		  
+		console.log("receiver: "+sTargetClientReceiver);
+		console.log("sender: "+ws.id);		
+		
+		updatedData=rawData.substring(rawData.indexOf("::::")+"::::".length);
+	  }
+
+
 	  //edited by Mike, 20261221; from 20261219
+	  //shoutout
 	  //--------------------------------
 	  // Iterate over all connected clients
 	  wss.clients.forEach((client) => {
 		// Always check that the connection is actually open before sending data
 		if (client.readyState === WebSocket.OPEN) {
-		  //client.send(`Hello to all connected clients! ${data}`);
-		  
-		  client.send(`${ws.id} says to all connected clients: ${data}`);
+		  if (sTargetClientReceiver.length !== 0) {
+			  if ((client.id === sTargetClientReceiver) ||
+				  (client.id === sClientSender)) {
+				client.send(`${sClientSender} says to ${sTargetClientReceiver}: ${updatedData}`);
+			  }
+		  }
+		  else {
+		    //client.send(`Hello to all connected clients! ${data}`);
+			client.send(`${ws.id} says to all connected clients: ${data}`);
+		  }
 		}
 	  });
 
@@ -155,9 +182,18 @@ wss.on('connection', (ws) => {
 	
 	clients.delete(ws.id);
     console.log(`Client disconnected: ${ws.id}`);	
+
+    //added by Mike, 20261223
+	//notify everyone
+    wss.clients.forEach((client) => {
+	  if (client.readyState === WebSocket.OPEN) {
+	    client.send(`${ws.id} disconnected`);
+	  }
+    });
+
   });
 });
 
 //noted by Mike, 20261222; change the server address that the client connects to in the client side; 
-//console.log('WebSocket server running on ws://localhost:8080');
-console.log('WebSocket server running on ws://192.168.1.99:8080');
+console.log('WebSocket server running on ws://localhost:8080');
+//console.log('WebSocket server running on ws://192.168.1.99:8080');
