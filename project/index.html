@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261212
-' @date updated: 20261223; from 20261222
+' @date updated: 20261224; from 20261223
 ' @website address: http://www.usbong.ph
 
   Reference: https://www.w3schools.com/nodejs/nodejs_websockets.asp;
@@ -88,9 +88,10 @@
 	  if (spanId.textContent.length==0) {
 		  spanId.textContent = ''+event.data;
 
-		  //added by Mike, 20261222
+		  //edited by Mike, 20261224; from 20261222
 		  //notify all clients connected to the server;
-		  ws.send("now connected: "+spanId.textContent);
+		  //ws.send("now connected: "+spanId.textContent);
+		  ws.send(spanId.textContent+" just connected");
 
 		  return;
 	  }

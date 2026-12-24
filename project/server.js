@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20261211
-' @date updated: 20261223; from 20261222
+' @date updated: 20261224; from 20261223
 ' @website address: http://www.usbong.ph
 '
 '  Reference: "javascript websocket server windows"
@@ -133,8 +133,21 @@ wss.on('connection', (ws) => {
 			  }
 		  }
 		  else {
-		    //client.send(`Hello to all connected clients! ${data}`);
-			client.send(`${ws.id} says to all connected clients: ${data}`);
+			//added by Mike, 20261224
+			sJustConnectedPhrase=ws.id+" just connected";
+			
+			if (rawData === sJustConnectedPhrase) {
+				if (ws.id !== client.id) {
+					client.send(`${data}`);
+				}
+				else {
+					//no need to notify self
+				}
+			}
+			else {
+				//client.send(`Hello to all connected clients! ${data}`);
+				client.send(`${ws.id} says to all connected clients: ${data}`);
+			}
 		  }
 		}
 	  });
