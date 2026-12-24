@@ -68,7 +68,7 @@ It is now also possible to send a message to a specific client using his usernam
 
 The server now automatically shortens the shoutout phrase whenever any user connects to it. Whereas before it was "user1 says to all connected clients: now connected: user1," it's now simply "user1 just connected."
 
-<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShorterTextJustConnected20261224.png" width="80%" height="80%">
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShorterTextJustConnected20261224T1455.png" width="100%" height="100%">
 
 # Helpful Resource
 
