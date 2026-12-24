@@ -64,6 +64,12 @@ It is now also possible to send a message to a specific client using his usernam
 
 <img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatWsTargetClient20261223.png" width="100%" height="100%">
 
+## 20261224
+
+The server now automatically shortens the shoutout phrase whenever any user connects to it. Whereas before it was "user1 says to all connected clients: now connected: user1," it's now simply "user1 just connected."
+
+<img src="https://github.com/usbong/chat/blob/main/screenshots/usbongChatShorterTextJustConnected20261224.png" width="80%" height="80%">
+
 # Helpful Resource
 
 https://www.w3schools.com/nodejs/nodejs_websockets.asp
